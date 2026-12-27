@@ -13,7 +13,7 @@ refusal. Cleanup guarantees are unchanged.
 ## Environment
 
 - macOS 27.2.1 (26B131), Darwin 27.2.0, `xnu-13432.41.4~25/RELEASE_ARM64_T8132`, Apple M4, 10 cores.
-- Node `v26.13.1`, vitest 4.1.12, worktree base `da3d24f`.
+- Node `v26.13.1`, vitest 4.1.12, worktree base `f5936f0`.
 
 ## Kernel behaviour, measured
 

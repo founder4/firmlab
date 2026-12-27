@@ -258,7 +258,7 @@ database's one-way download on the first SBOM job.
   saying so**, which is how a large, correct change can look like it was never made. It arrives naturally: a NUL
   is a good composite-map-key separator because it cannot occur in the fields being joined. Write it as `\u0000`,
   never as the byte. `pnpm biome` now runs `scripts/check-nul.sh` first, which refuses one and names the line via
-  `cat -v` (grep cannot). It caught three instances on 2026-07-28 alone, one of them shipped since `8b159f6` and
+  `cat -v` (grep cannot). It caught three instances on 2026-07-28 alone, one of them shipped since `4154be9` and
   one inside the guard's own comment block — a file is at its most dangerous *before* its first commit, which is
   why the check scans untracked files too.
 

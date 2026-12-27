@@ -193,7 +193,7 @@ describe('summarizeRun — status is the process, outcome is what was learned', 
    * `blocked` tells an operator the deployment is short a capability, and that is a claim. Two of the three ways a
    * reachability run comes back unavailable are not that: the attempt broke (`harness`) or the question could not
    * be posed at all (`request`). Both are cleared by a corrected retry, and grading them `blocked` sends the
-   * operator off to fix a deployment that is working — which is how `a20f2850` hid.
+   * operator off to fix a deployment that is working — which is how `9c7ebf5a` hid.
    */
   it('grades a symreach non-answer by WHOSE limit it was', () => {
     const grade = (blockedBy?: string) =>

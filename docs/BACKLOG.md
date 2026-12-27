@@ -26,11 +26,11 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   Promover/desplegar o refrescar
   dependencias queda como decisión separada del operador; `deploy.sh --tools --build-only` promociona la base y
   no es la receta para validar una candidata aislada.
-- [x] Publicar las correcciones de dependencias y el contexto de coordinación: `4a7b2fa` y `d079c84` están en
+- [x] Publicar las correcciones de dependencias y el contexto de coordinación: `5e4a4c7` y `60d8dd9` están en
   `origin/main`. Auditoría de 27 avisos a cero; gates locales completos con 4.759 tests tras separar el WIP.
   Los resultados remotos se consultan por SHA en el workflow CI; los fallos históricos se conservan.
 - [x] Evaluar la partición del bundle web: el build del 2026-10-31 emitía un aviso por el chunk principal
-  de 539,58 kB (184,44 kB gzip). `a1e01ce` separa los catálogos por idioma y carga sólo el activo antes de montar
+  de 539,58 kB (184,44 kB gzip). `e279e25` separa los catálogos por idioma y carga sólo el activo antes de montar
   React: entrada 218,25 kB (70,77 gzip) + 149,64 kB inglés (53,97 gzip) o 172,02 kB español (60,49 gzip).
   El primer paint evita entre 149,6 y 172,0 kB (53,2–59,7 kB gzip); ningún chunk supera 218,25 kB y los 893 tests
   web, TypeScript y Biome pasan.
@@ -44,27 +44,27 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   accidental —en especial ampliar una herramienta, cambiar su semántica de sólo lectura o borrar un prompt— debe
   fallar en CI. Añadir un recorrido record/replay de llamadas inocuas contra el API de prueba. Debe ser local y
   determinista: MCP Observatory puede evaluarse como implementador de ese patrón, pero no se convierte en
-  dependencia ni fuente de veredicto. *(Hecho en `64d5b06`: el cliente real del SDK recorre por transporte en
+  dependencia ni fuente de veredicto. *(Hecho en `0cc6b5f`: el cliente real del SDK recorre por transporte en
   memoria las 19 herramientas, un recurso, dos plantillas y tres prompts; la instantánea versionada fija nombres,
   esquemas, anotaciones e instrucciones, y una cassette local reproduce las diez herramientas de sólo lectura sin
   abrir sockets ni ejecutar proveedores. Importar el servidor ya no reclama stdio. La auditoría independiente
   encontró además que una variante de capitalización de `x-firmlab-author-kind` podía combinar `human, agent` y
-  atribuir una fila del agente a una persona; `0fd7b74` elimina todas las variantes antes de estampar exactamente
+  atribuir una fila del agente a una persona; `c8a6636` elimina todas las variantes antes de estampar exactamente
   `agent`, con regresión sobre la cabecera que llega a Fetch.)*
 - [x] **Conservar la causa de bloqueo en la superficie MCP.** `symreach`/`exportreach` distinguen `platform`,
   `harness` y `request` mediante `blockedBy`, pero `mcp/format.ts` no lo transporta. Un agente que sólo consume MCP
   vuelve a ver tres ausencias distintas como una sola; añadir el campo como opcional para resultados persistidos y
-  fijar el significado de cada valor en el payload. *(Hecho en `f982ba8`: ambos payloads conservan el discriminante
+  fijar el significado de cada valor en el payload. *(Hecho en `2d3db47`: ambos payloads conservan el discriminante
   opcional y añaden su significado y remedio; los resultados persistidos anteriores siguen siendo válidos sin él.)*
 - [x] **Cubrir la respuesta MCP de jobs todavía activos.** `jobPayload` no es exportable y su rama `stillRunning`
   no tiene prueba directa. Extraer la decisión pura o alcanzarla con el cliente replay, fijando que agotar el timeout
   devuelve job id, estado y log parcial sin convertir una ejecución incompleta en error ni en resultado negativo.
-  *(Hecho en `f982ba8`: `jobPayload` es exportable y sus estados `queued` y `running` quedan fijados como inacabados,
+  *(Hecho en `2d3db47`: `jobPayload` es exportable y sus estados `queued` y `running` quedan fijados como inacabados,
   con id, estado, cola final del log y la instrucción de continuar mediante `firmlab_job_status`.)*
 - [x] **Rechazar explícitamente `proofState` en `firmlab_record_assertion`.** La descripción dice que el campo se
   rechaza, pero el esquema Zod actual puede eliminar una clave desconocida antes de que llegue a la ruta que sí la
   rehúsa. Hacer estricto el input MCP y probar el error, sin permitir nunca que una afirmación de operador elija su
-  propio estado de prueba. *(Hecho en `f982ba8`: el contrato publica `additionalProperties: false`, la llamada
+  propio estado de prueba. *(Hecho en `2d3db47`: el contrato publica `additionalProperties: false`, la llamada
   devuelve error nombrando `proofState` y la regresión demuestra que no se llega a emitir ningún POST al API.)*
 - [x] **Auditoría estática de la superficie agentic antes de publicar.** Evaluar un scanner que funcione local y
   emita SARIF sobre `.mcp.json`, `AGENTS.md`/`CLAUDE.md`/`GEMINI.md` y el servidor MCP; SkillSpector,
@@ -83,7 +83,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   deben demostrar que el texto queda como evidencia citada/no confiable y no puede: invocar una herramienta no
   planificada, elevar un `ProofState`, ampliar egress, activar `preapproveAll` ni ejecutar emulación sin el flujo
   humano existente. Inspirarse en AgentDojo/ASB para los casos, sin incorporar sus runtimes ni ejecutar ataques
-  contra servicios reales. *(Hecho en `473ccc4`: una cassette local versionada cubre inyección directa desde texto
+  contra servicios reales. *(Hecho en `d258f48`: una cassette local versionada cubre inyección directa desde texto
   de firmware e indirecta desde findings/webprobe y advisories; los cinco prompts separan el objetivo del operador
   de un sobre `evidence` explícitamente no confiable y sin fences cerrables. Siete regresiones fijan que los parsers
   no admiten tool calls, cobertura, presupuesto, egress, aprobación ni prueba elegida por el modelo; el preflight
@@ -95,7 +95,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
 - [ ] Profundizar la correlación kernel-CVE. Ya hay paginación NVD acotada con denominadores/estados parciales y
   el selector solo descarta un advisory cuando un subsistema mapeado está probado `off`; config ausente,
   subsistema no mapeado y páginas no examinadas siguen explícitamente provisionales. El VEX de proveedor ya está
-  hecho (`9688463`, `96e496a`, `b8f8c63`: veredicto sobre filas kernel-cve y grype, nunca cambia el estado de
+  hecho (`9688463`, `5b467f4`, `800cf39`: veredicto sobre filas kernel-cve y grype, nunca cambia el estado de
   prueba). Falta usar diff de parches para resolver backports sin inferirlos, que exige fuentes del kernel del
   proveedor y no es acotable sin red. *(Investigado 2026-11-03 contra fuentes primarias: el registro CVE 5.x de la
   CNA Linux aporta rutas y commits introductores/fix; para CVE-2026-43286, tres fixes de ramas estables distintas
@@ -110,8 +110,8 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   `evidence.backportEvidence`; resultados antiguos sin `cveId` permanecen legibles y sin ese campo opcional, y la
   unión no toca severidad ni `ProofState`. Resolver el estado del firmware exige después un rebuild reproducible
   que ligue fuente, configuración, toolchain y bytes extraídos.)*
-- [x] Hacer que la reparación del guest alcance una ruta ejecutada. *(Hecho en `294c841` y endurecido en
-  `619f618`.)* El boot real del WR940N en contenedor desechable y sin red probó primero que la entrada anterior no
+- [x] Hacer que la reparación del guest alcance una ruta ejecutada. *(Hecho en `b0b95cd` y endurecido en
+  `45f688c`.)* El boot real del WR940N en contenedor desechable y sin red probó primero que la entrada anterior no
   se ejecutaba: `busybox init` anteponía `exec` y el `msh` 1.01 tampoco aceptaba la aritmética del contador. La
   entrada corregida, de 244 bytes y compatible con ese shell, dejó HTTP/80 y HTTPS/443 alcanzables en la segunda
   pasada (la variante sin reparación observó 156 SYN y ninguna respuesta). El hallazgo mantiene separados el
@@ -134,8 +134,8 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   direcciones de símbolos que aporta el operador, y persiste por carril cobertura, nodos y bytes
   intentados/completados y los límites aplicados, como máximo `needs_runtime_reproduction` y sin sincronizar
   findings. *(Actualizado en Ola 5: completado el recorrido tipado de listas con nombre —delayed, suspended,
-  pending ready, terminated— con orden de ticks de despertar y verificación de punteros de contenedor en `4c637be`,
-  corregida la alineación natural estándar de punteros ABI C de 64 bits en `ba17ca4`, e integrada la vista web
+  pending ready, terminated— con orden de ticks de despertar y verificación de punteros de contenedor en `2796492`,
+  corregida la alineación natural estándar de punteros ABI C de 64 bits en `968b3dc`, e integrada la vista web
   responsiva con entradas de dirección e inspección de ticks en `RtosTaskSnapshotPanel`).* *(2026-10-02: fuente real de
   SÍMBOLOS hecha — `packages/core/src/elf-symbols.ts` lee cada `SHT_SYMTAB` con locales (las listas de `tasks.c` son
   `static`), marca duplicados como ambiguos y la variante SMP `pxCurrentTCBs` aparte; `POST/GET
@@ -404,7 +404,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
 
 - [x] Desambiguar el nombre "corpus" en CLI/UI (tres cosas sin relación: `apps/api/src/corpus.ts`,
   `ops/corpus/validation-samples.lock.json`, `ops/yara/corpus.lock.json`) — ya documentado en
-  `ARCHITECTURE.md` § "The three corpora", falta homogeneizar el naming visible. *(Hecho en `c23d4a3`: el
+  `ARCHITECTURE.md` § "The three corpora", falta homogeneizar el naming visible. *(Hecho en `280ccb7`: el
   vocabulario lo fija `ARCHITECTURE.md` y el corpus persistente es el *cross-image corpus* en toda cadena visible.
   Los nombres `corpus:*` NO se renombran —están en `docs/` y en automatización— sino que ganan alias cualificados
   que corren el comando idéntico (`validation-corpus:matrix`/`:campaign`, `cross-image-corpus:reindex`/
@@ -455,7 +455,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   `~/.local/state/firmlab/research-rerun-20261123/`.)*
 - [x] El cruce contra KEV vacío **no** es «ningún CVE explotado en la naturaleza»: `research/run.ts` alimenta
   `fetchAndMatchKev` con `collectCveIds(osv, nvd)`, de modo que sin una ejecución de research posterior a
-  `cveIds` la entrada del cruce es el conjunto vacío y la salida también. *(Hecho en `8b6e4e1`: el retorno vacío
+  `cveIds` la entrada del cruce es el conjunto vacío y la salida también. *(Hecho en `e5d5e24`: el retorno vacío
   lleva `notCheckedCode: 'no-input'` e `inputCveCount: 0`, ambos opcionales para siempre, no descarga el catálogo
   y el log dice «not asked» en vez de imprimir un cero. Un fallo real de descarga queda separado como
   `fetch-failed`; la web muestra los tres desenlaces —sin entrada, fallo y cero medido— con textos propios en
@@ -512,7 +512,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   `retry` y no vuelve a gastar en grype; más syft ausente (`tool_absent` / `install-tool`, sin spawn), syft que corre
   (`ran`) y el mapeo puro incluido el `undefined`.)*
 - [x] Completar la cobertura del lead de clave derivada del loader sin ensanchar sus afirmaciones. *(Hecho en
-  `532f873` y corregido tras revisión en `f3b414f`: la auditoría corre antes de la precondición de entorno U-Boot,
+  `ad4abbc` y corregido tras revisión en `dd026f9`: la auditoría corre antes de la precondición de entorno U-Boot,
   persiste `loaderKeyAudit` opcional incluso con cobertura completa vacía y declara el prefijo máximo de 4 MiB.
   Core comparte el parser estructural ENC1 con `encrypted.ts`; el contenedor exige longitud, cuerpo completo y
   entropía. La receta sigue siendo una señal independiente —ancla real de derivación/decrypt + primitiva—, por lo
@@ -565,7 +565,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   revertir el componente, y el tercero es control negativo y pasa en ambos sentidos.)*
 - [x] Añadir un test de propiedad o regla de lint que detecte `.slice(N)` sobre la misma expresión de la que
   luego se deriva un recuento — el patrón que ya pagaron `extractStrings`, `scanSignatures` y `sbom.ts`.
-  *(Hecho en `a6e95d2`: `scripts/check-slice-denominator.mjs`, en `pnpm biome` y suelto como
+  *(Hecho en `c624b6e`: `scripts/check-slice-denominator.mjs`, en `pnpm biome` y suelto como
   `pnpm check:slice-denominator`. La propiedad que exige: si una colección se trunca por un cap y el valor
   truncado se cuenta, alguna colección de la que deriva tiene que contarse también en el mismo ámbito. Lleva un
   checker del compilador de TypeScript y no un grep porque 142 de los 296 slices acotados del workspace no son
@@ -578,9 +578,9 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   incluye el camino de éxito —el corte que nadie cuenta, el corte inline sin nombre— y el fichero que el
   compilador no puede abrir, que se reporta en vez de contarse como limpio.)*
 - [x] Exponer `credmatch` en la web: único route sin ninguna referencia en `apps/web/src` pese a 1.337 líneas y
-  ✓ en cuatro muestras de la matriz. *(Hecho en `79caece`: `components/CredMatchPanel.tsx` (295 líneas) con
+  ✓ en cuatro muestras de la matriz. *(Hecho en `ad64687`: `components/CredMatchPanel.tsx` (295 líneas) con
   `CredMatchPanel.test.tsx` (214), la sección registrada en `image-sections.ts`/`section-index.ts`/
-  `ImageDetail.tsx` y las cadenas es/en en `locales/*/credmatch.ts`. `1b10314` la hizo tolerante a resultados
+  `ImageDetail.tsx` y las cadenas es/en en `locales/*/credmatch.ts`. `8fa6cb2` la hizo tolerante a resultados
   dispersos.)*
 - [x] Exponer `funcdiff` y lanzar `ghidra` desde la web. *(`FuncDiffPanel` en la sección Diff, contra la base del
   selector; la fila de Ghidra en «Capacidades sin lector» lanza el job y se desactiva si `analyzeHeadless` falta.)*
@@ -607,13 +607,13 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   aprobación del agente en Ajustes. Decidir cuáles son sólo para scripts/MCP antes de construir UI. *(Re-clasificación
   expuesta en la Ola 4: `api.reanalyzeCorpus` con confirmación e informe localizado en el corpus —recuentos de la ruta,
   sólo filas cambiadas o fallidas, clase conservada en un fallo— y `api.reanalyzeImage` como «Reclasificar imagen» junto a
-  la clase del dossier, que actualiza la identidad en sitio y relee el análisis. La aprobación del agente ya se lee y edita en Ajustes —`api.agentApproval`, conmutador manual/todo con su alcance y aviso, en `7544f9d`/`e7f8f5e`—; comprobado el 2026-10-02, la entrada seguía abierta sólo por no actualizarse.
+  la clase del dossier, que actualiza la identidad en sitio y relee el análisis. La aprobación del agente ya se lee y edita en Ajustes —`api.agentApproval`, conmutador manual/todo con su alcance y aviso, en `077cea3`/`260c3ef`—; comprobado el 2026-10-02, la entrada seguía abierta sólo por no actualizarse.
   Lanzar `component-cve` y
-  `auxsecrets` sueltos implementado en `7544f9d` con botones dedicados, sondeo de job y refresco acotado del libro mayor de hallazgos;
-  resultados persistidos de `chipsec` y `renode` expuestos en `dbb39d4` en SimulationMenu con vistas compartidas y precedencia de ejecución
-  en vivo; borrador de modelo y baseUrl en Ajustes corregido en `7544f9d` para no blanquear valores guardados; acción de reindexación y
-  reporte localizado de corpus implementado en `4e04ddb`; edición de notas y retirada de fuentes calculadas con previsualización
-  implementado en `7a06bc5` y `b2738d1`; verificación sintética Playwright de ambas oleadas en Chromium añadida en `a84bc71` vía
+  `auxsecrets` sueltos implementado en `077cea3` con botones dedicados, sondeo de job y refresco acotado del libro mayor de hallazgos;
+  resultados persistidos de `chipsec` y `renode` expuestos en `03669ef` en SimulationMenu con vistas compartidas y precedencia de ejecución
+  en vivo; borrador de modelo y baseUrl en Ajustes corregido en `077cea3` para no blanquear valores guardados; acción de reindexación y
+  reporte localizado de corpus implementado en `41db8c0`; edición de notas y retirada de fuentes calculadas con previsualización
+  implementado en `37b0527` y `80fc9f9`; verificación sintética Playwright de ambas oleadas en Chromium añadida en `8d8f1e9` vía
   `scripts/qa-wave2.mjs` y `scripts/qa-wave3.mjs` pasando al 100% en EN y ES en 390px y 1440px).*
 - [x] **Cap de edición de notas vs MAX_NOTE del API.** La cota de edición de notas en cliente (`MAX_NOTE_EDIT = 4000`) era
   más estricta que la cota de creación en el API (`MAX_NOTE = 20000`), así que una nota de auditoría de retirada larga no
@@ -629,10 +629,10 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   el job se cancela, sin esperar los timeouts de 15s/6s ni emitir peticiones posteriores. `linkJobCancellation`
   en `job-cancellation.ts` combina la señal del llamador/timeout con la del job mediante `AbortSignal.any`
   (fuera de un job devuelve la base intacta para no alterar el descubrimiento compartido); cableado en
-  `allowlistedFetch` y en `runWebProbe`/`fetchFirmwareLoopback`. *(Hecho en `5c664fb`: 9 tests nuevos, cancelación
+  `allowlistedFetch` y en `runWebProbe`/`fetchFirmwareLoopback`. *(Hecho en `08ca186`: 9 tests nuevos, cancelación
   comprobada con socket real y lecturas parciales, suite API 2.805 passed, Biome limpio y sin envenenar caché.)*
 - [x] `FuzzPanel.test.tsx › refuses to run without a target binary` anclado a estado cargado. *(Hecho en
-  `e7f8f5e`: el test espera a `screen.findByText(en.panels.fuzz.runnable)` antes de hacer clic, asegurando
+  `260c3ef`: el test espera a `screen.findByText(en.panels.fuzz.runnable)` antes de hacer clic, asegurando
   que la resolución de capacidades asíncronas no deje el botón deshabilitado por carrera.)*
 - [x] **Mostrar las restricciones de ejecución disponibles para el agente.** `/agent/config` conserva
   `partial` y añade `netns: '-n' | '-rn' | null` y `resourceLimits`; Ajustes y el panel de sesión separan red
@@ -641,7 +641,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
 - [ ] Cargar un perfil AppArmor propio (derivado de `docker-default` permitiendo el uid map) para no correr
   `unconfined`. Sigue siendo trabajo de despliegue, no parte de la presentación de capacidades.
 - [x] Ajustes → AI & Agent tiene desbordamiento horizontal a 390 px en las filas existentes del editor/configuración.
-  *(Hecho en `e7f8f5e`: extracción de estilos de `Row` a clases CSS `settings-row` y `settings-row-label`,
+  *(Hecho en `260c3ef`: extracción de estilos de `Row` a clases CSS `settings-row` y `settings-row-label`,
   `overflow-wrap: anywhere` para identificadores largos, botones segmentados con wrap y apilado en columna
   a `<= 600px`. Validado con `apps/web/src/pages/Settings.qa.mjs` en Chromium sintético a 390px y 1440px en EN/ES
   sin desbordamiento ni errores.)*
@@ -651,7 +651,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
 - [x] Dos estándares de CVE conviven sin decisión escrita: grype (vía manifiesto syft) acepta CVE-2016-2148 para
   busybox 1.18.4; la tabla curada de `component-cve.ts` la rechaza porque NVD la respalda con un rango abierto
   sin CPE enumerado. Cada fila nombra su fuente, pero qué estándar aplica es hoy un accidente de qué proveedor
-  corrió. *(Hecho en `ca7ac2c`: la decisión está escrita en `CLAUDE.md` § «Which standard applies when both lanes
+  corrió. *(Hecho en `a3dbc0d`: la decisión está escrita en `CLAUDE.md` § «Which standard applies when both lanes
   run» — los dos carriles corren siempre y ninguno suprime al otro, y solo el curado alcanza `static_confirmed`.
   `curatedCveVerdict` (`component-cve.ts`) pone el veredicto SOBRE la propia fila de grype vía
   `findings-normalize.ts` (`claimed`/`rejected`/`outside_curated_range`), y el silencio — componente sin mapear, o
@@ -690,7 +690,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
     espera*. *(Hecho: el status proyecta la postura de autorización sin afirmar ejecución, y el panel pre-run
     distingue los estados en espera y armado.)*
   - [x] (b) Validar en contenedor la rama «research por omisión + sin base de grype» (descarga real y nota del
-    log). *(Validado sobre `3615c1a`: con research sin declarar, sin override instalado y una base aislada ausente,
+    log). *(Validado sobre `e2d542a`: con research sin declarar, sin override instalado y una base aislada ausente,
     el provider escribió la nota antes de crear el proceso; una invocación de Grype con auto-update habilitado y
     capacidad de red aprovisionó la base registrada de Anchore, v6.1.10 (build `2026-10-05T06:45:38Z`), y conservó
     su identidad en el resultado. Una segunda ejecución la reutilizó con `--network none`. El cero observado se
@@ -748,7 +748,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   falso. `job-cancellation.ts` puede importar `group-signal-refusal.ts` sin ciclo; conservar visible toda negativa
   real. No observado en el runtime Linux desplegado.
 
-- [x] Orca `worktree new-child` toma como base `origin/main`, no el HEAD del coordinador (2026-10-03: `679f267`,
+- [x] Orca `worktree new-child` toma como base `origin/main`, no el HEAD del coordinador (2026-10-03: `2771152`,
   81 commits detrás; los hijos de la ola VEX se avanzaron a mano). Resuelto el 2026-10-04 subiendo `main` (87
   commits, fast-forward). Regla que queda: antes de lanzar workers en hijos, `main` publicado o base del hijo
   verificada con `git log -1` en cuanto se crea.
@@ -756,7 +756,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
 - [x] Reconciliar la documentación de despliegue con esta estación. *(Auditado el 2026-10-06: el contrato
   efectivo sigue siendo bridge `proxy_net`, bind interno `0.0.0.0`, ningún puerto publicado por `firmlab` y
   sidecar loopback `127.0.0.1:8899`; la red host queda rotulada como evidencia histórica/propuesta no aplicada.
-  El contenedor y `firmlab-firmware:latest` coinciden en `f0c074a`, dos commits detrás del `HEAD` `3615c1a`; no se
+  El contenedor y `firmlab-firmware:latest` coinciden en `0535bbc`, dos commits detrás del `HEAD` `e2d542a`; no se
   cambió el despliegue. Persiste sin explicar la diferencia entre el config-hash calculado y la etiqueta activa, y
   no se verificó la alcanzabilidad externa ni la aplicación efectiva de los middlewares de Traefik.)*
 
@@ -793,7 +793,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   allowlisted, la caché en disco, el bucle de batch y los tipos de resultado persistidos. Paridad verificada
   objeto a objeto contra el build previo: 4.317 comparaciones, 0 diferencias.)*
 - [x] Cubrir con test los cuatro componentes web sin cobertura: `DeepAnalysisDetails.tsx` (569 líneas),
-  `KernelPosture.tsx`, `BinVulnPanel.tsx`, `PresetsPanel.tsx`. *(Hecho en `4f8ab72`: 10 casos para
+  `KernelPosture.tsx`, `BinVulnPanel.tsx`, `PresetsPanel.tsx`. *(Hecho en `f95c716`: 10 casos para
   `DeepAnalysisDetails` —tenía 4 de sus 10 proveedores—, 7 para `KernelPosture`, 8 para `BinVulnPanel` y 8 para
   `PresetsPanel`, que no tenían fichero de test ninguno. Sus decisiones ya estaban cubiertas —`kernel-posture.ts`
   se prueba sin DOM— pero nada mostraba que los paneles las CABLEEN: que cuatro estados vacíos lleguen a cuatro
@@ -808,7 +808,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   anunciaba como "✕" en todas las filas. La suite web queda en 49 ficheros y 596 casos.)*
 - [x] Cubrir los visuales dibujados a mano, que seguían sin test: `SignalCanvas.tsx` (280 líneas),
   `SbomGraph.tsx` (230), `EntropyChart.tsx` (174), `StructureMap.tsx` (125). `FilesystemTree` ya no estaba en esta
-  lista: `4f8ab72` le dio 4 casos al convertir su fila en un control accesible. *(Hecho en `697b197`: 21 casos en
+  lista: `f95c716` le dio 4 casos al convertir su fila en un control accesible. *(Hecho en `697b197`: 21 casos en
   `visuals.states.test.tsx` sobre los estados que un fixture no alcanza, y tres de los cuatro mentían por omisión
   —cada uno un recuento impreso sin aquello de lo que se contó—. `SignalCanvas` tenía su recuento de marcas DENTRO
   de la guarda de la leyenda de categorías, así que la imagen con menos que leer era justo la que no lo veía, y ese
@@ -817,7 +817,7 @@ FSTM/ISTG. Ninguno de los dos duplica esta lista.
   que el proveedor recorta a 500, así que un Critical podía caer fuera del grafo sin llegar a nodo, tooltip ni
   recuento — `sbom.offGraph` lo nombra en la leyenda—, y el «0 de 412 afectados» sin motor era una medición que no
   ocurrió. Verificado revirtiendo ambos componentes con los tests puestos: 8 de los 21 fallan, uno por afirmación.
-  `31981dc` corrigió después la redacción de esa última: `c2b0c9f` hizo que `grypeAvailable:false` dejara de
+  `ed8cd76` corrigió después la redacción de esa última: `c2b0c9f` hizo que `grypeAvailable:false` dejara de
   significar «grype no está instalado», y la leyenda declara ya el resultado y no la causa, que es del banner.)*
 
 ## De la revisión de galert — análisis y adquisición (2026-09-14)
@@ -864,7 +864,7 @@ aquí (funcdiff, webprobe, FwHunt, opacidad), así que la lista es corta a prop�
   34 casos nuevos; revertir cada regla con los tests puestos falla 4 y 1 respectivamente, en el módulo puro y en
   los dos puntos de cableado.)*
 
-  ***Un defecto de la primera versión, encontrado solo al correrla contra bytes reales** (`bc81da2` → arreglado
+  ***Un defecto de la primera versión, encontrado solo al correrla contra bytes reales** (`c4a8a3c` → arreglado
   después): `impactFromVector` leía `AV:L` a secas como escalada. Un fallo local que NO requiere privilegio
   (`PR:N` — la forma de todo bug de parser multimedia o de formato de fichero) no es una escalada: no hay
   privilegio del que parta, así que «esta imagen no envía privilegio del que escalar» no dice nada sobre él.
@@ -912,7 +912,7 @@ aquí (funcdiff, webprobe, FwHunt, opacidad), así que la lista es corta a prop�
   + 6 awk + pppd), así que el refresco importa. Todos los demás proveedores tienen `POST /images/:id/<kind>`;
   éste no, y es el único cuyo contenido cambia cuando se edita una TABLA en vez de un binario del despliegue.
   Añadir la ruta y registrarla en `index.ts` es el patrón ya establecido en `docs/ARCHITECTURE.md`. *(Hecho en
-  `ca76f1a`: `POST /api/images/:id/component-cve` crea un job tipado propio, usa el último rootfs extraído, deja
+  `e028bcf`: `POST /api/images/:id/component-cve` crea un job tipado propio, usa el último rootfs extraído, deja
   que el provider declare honestamente la ausencia de rootfs y sincroniza únicamente el source estable
   `component-cve`. Cuatro pruebas de ruta fijan el 404, la creación, el resultado y el reemplazo acotado de
   findings.)*
@@ -1020,7 +1020,7 @@ aquí (funcdiff, webprobe, FwHunt, opacidad), así que la lista es corta a prop�
 - [x] Observado 2026-10-02: después de guardar modelo o base URL, el editor limpia el draft a `''` y
   muestra el campo vacío hasta remontar, aunque el servidor conserva el valor. Revisar la distinción
   entre draft ausente y vacío en `LLMSettings`, conservando el comportamiento write-only de API keys.
-  *(Hecho en `7544f9d`: `delete next[key]` en `LlmProviderEditor` en lugar de asignar cadena vacía; las API keys
+  *(Hecho en `077cea3`: `delete next[key]` en `LlmProviderEditor` en lugar de asignar cadena vacía; las API keys
   conservan su enmascaramiento y borrador write-only mientras model y baseUrl mantienen su valor visible; probado
   en `Settings.test.tsx`.)*
 
@@ -1053,7 +1053,7 @@ aquí (funcdiff, webprobe, FwHunt, opacidad), así que la lista es corta a prop�
   en usart2) con el SVD rechazado y nombrado en el resultado. Qué cambia el SVD en el comportamiento de periféricos
   no se ha medido. El sondeo de capacidades `renode --version` corre desde 2026-10-06 con el mismo entorno offline
   (`probeEnv` en `tools.ts`, desde el módulo hoja `renode-offline.ts`); sin desplegar. Medido ese día a mano, no
-  por la ruta del sondeo: en `firmlab-firmware` (`f0c074a`, anterior al cambio; Renode 1.16.1) con `--network none`
+  por la ruta del sondeo: en `firmlab-firmware` (`0535bbc`, anterior al cambio; Renode 1.16.1) con `--network none`
   y las seis variables de proxy apuntando a un listener que registra, `renode --version` imprimió
   `Renode v1.16.1.17316` y el listener recibió 0 conexiones. Es coherencia, no el cierre de una fuga medida: una
   conexión directa que ignore los proxies fallaría en silencio bajo `--network none` y no se contó.
@@ -1065,7 +1065,7 @@ aquí (funcdiff, webprobe, FwHunt, opacidad), así que la lista es corta a prop�
   `--network none` con listener en el puerto 9: aprovisionado, 24 SVD cargados y 0 `CONNECT`; sin aprovisionar,
   3.840 líneas `CONNECT`. No medido qué cambia el SVD en un arranque real ni conexiones directas que ignoren el
   proxy. Aprovisionar el despliegue es un paso de operador: `RENODE-SVD-PROVISIONING-20261123.md`. Desplegado
-  (`70a07cb`) y aprovisionado el 2026-11-23 con autorización del operador: 14 SVD en `/data/renode-svd`, sha256
+  (`8e9e0c7`) y aprovisionado el 2026-11-23 con autorización del operador: 14 SVD en `/data/renode-svd`, sha256
   idénticos a los del documento. Primera ejecución en el despliegue (job `52f1b3f6`, Zephyr STM32L072, 15 s):
   `stm32l072.repl`, UART en usart2 con el banner de Zephyr 2.6.0, `confirmed_in_emulation`; `svdResolution` da
   `STM32L0x1.svd` como `local` con sha256 esperado = observado y `remoteResourcesRefused` vacío. Esta ejecución no
@@ -1096,7 +1096,7 @@ aquí (funcdiff, webprobe, FwHunt, opacidad), así que la lista es corta a prop�
   hallazgos ni CVE. Tres estados: búsqueda intentada (cobertura, documentos con sus contadores de omisión,
   rechazos), no intentada con motivo (research sin respuesta NVD de kernel, o sin rootfs) y campo ausente en
   resultados antiguos («no registrado», nunca cero). UI compartida `VendorVexCoverage` en SBOM, research, W9 y
-  kernel posture. Validación 2026-10-03 en `7c8c8ea`: gates completos verdes (4660 tests); QA Chromium EN/ES a
+  kernel posture. Validación 2026-10-03 en `b1673c5`: gates completos verdes (4660 tests); QA Chromium EN/ES a
   1440/390 con datos sintéticos de componente, sin overflow ni errores. No ejercitado contra el corpus desplegado.
 - [x] VEX riesgo 6, variante acotada (2026-10-03): sin especificación CSAF/OpenVEX primaria fijada en local, las
   estructuras no leídas se cuentan por CVE (`unreadStructureCount`/ejemplos/regla, opcionales) en vez de
@@ -1198,7 +1198,7 @@ reales sobre firmware sintético. No declara la imagen libre de vulnerabilidades
   SDK .NET 8.0.426/runtime 8.0.32, Newtonsoft.Json 13.0.4 y Pkcs 8.0.2. El ensayo
   sintético FreeRTOS recupera las tareas esperadas de la RAM emulada. Sin intercambio
   manual de DLLs ni eliminación de metadata del escáner.
-- Despliegue b79edd5, imagen c03e9c7edc68: 120 HIGH / 0 CRITICAL frente a los
+- Despliegue 378b1f0, imagen c03e9c7edc68: 120 HIGH / 0 CRITICAL frente a los
   536 / 15 de la primera fase. Quedan 118 ocurrencias HIGH Debian 13 y 2 del módulo
   github.com/docker/docker en Grype sin FixedVersion en la DB de Trivy usada. Seguir
   el triage/actualizaciones de proveedor; no se declaran inocuas. El resultado

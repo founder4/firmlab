@@ -21,7 +21,7 @@ se cerró el Dispatch detenido y se reintentó con Antigravity, cuya ejecución 
 
 ## Integración y validación de recuperación
 
-`b8f8c63` integra la UI VEX pendiente: declaraciones del fabricante junto a las filas y cobertura de
+`800cf39` integra la UI VEX pendiente: declaraciones del fabricante junto a las filas y cobertura de
 búsqueda en postura kernel, sin sustituir ni cambiar el proof state. Incluye dos correcciones de formato.
 
 Gates completos ejecutados tras la recuperación: `pnpm check`, `pnpm test`, `pnpm build`, `pnpm biome`

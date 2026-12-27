@@ -1,7 +1,7 @@
 # Candidate validator hardening — 2026-11-08
 
 Scope: `run_4723fc97d2d6`, task `task_3615aa7c4022`, isolated clean checkout starting at
-`e8a7bd712cf63524f0db5c1a3913c0d3fbc3d114`. Only the candidate script, its shared library, the shell-shim
+`de72aba6a89f1c3d504c2a0247868ff0090913f2`. Only the candidate script, its shared library, the shell-shim
 suite and this report change. `deploy.sh` is unchanged; integration and backlog ownership remain with the
 coordinator. No promotion, deployment, shared-tag overwrite, firmware acquisition or live data change is part
 of this work.
@@ -109,7 +109,7 @@ from the first wave is retained as historical bounded evidence and will not be r
 
 ## Clean-source real rerun
 
-Executed successfully from clean `c6e4fbb1b7e22d0fe5e625338cd5e685578df086`:
+Executed successfully from clean `8cbbe51cc38be214f25f251445b5bc2c04d3843d`:
 
 ```bash
 GRYPE_DB_REFRESH=campaign-20261108-script-run /bin/bash scripts/tools-candidate.sh \

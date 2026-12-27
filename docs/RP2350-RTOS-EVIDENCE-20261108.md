@@ -1,7 +1,7 @@
 # RP2350 RTOS evidence retention and instance boundaries — 2026-11-08
 
 Task `task_c1d93269a7e6`, dispatch `ctx_3d5f9d4ac5eb`, Run `run_4723fc97d2d6`.
-The editing worktree started clean at `6f35be5af6bb9daa31a84c3cdb3410a7dc8cf8e2`, on
+The editing worktree started clean at `41ac18bc46f547ee9d092d4c94250ff8c7c1dcd4`, on
 `founder4/campaign-rtos-evidence-20261108`, separate from the original main checkout.
 The independent review's defects 2 and 5 were verified against that source, rather than assumed correct.
 

@@ -1,7 +1,7 @@
 # RP2350 mapping bounds and decoder budgets — 2026-11-08
 
 Scope: review sections 3–4 of the campaign's independent RP2350 review, inspected
-against clean worker base `ad6b55b63f3407f99a99b5302be5169855981ba0` before editing.
+against clean worker base `796bedd526ec6d6a0cdcdbcca5fd296edf2af87a` before editing.
 The base already includes core commit `4789875`, whose optional fifth startup-copy
 argument supplies a selected source window. Only `picobin-riscv.ts`, its test,
 and this report change. No helper workers were used.

@@ -4,7 +4,7 @@
  * Every row here was decided by code, and its `ProofState` is the record of what was actually established. An
  * operator can contest one (`disputes_finding`), and until now that contest was recorded and read by nobody: the
  * dispute lived in the operator ledger, the measurement lived here, and a reader of this table had no indication
- * that a named person had said it was wrong. The HTML report started annotating the contested row in `422c18f`;
+ * that a named person had said it was wrong. The HTML report started annotating the contested row in `500646d`;
  * this is the same annotation on the screen the analyst actually looks at.
  *
  * Three rules the annotation obeys, and they are the reason it is a block of prose rather than a "DISPUTED" chip:

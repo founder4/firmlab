@@ -223,7 +223,7 @@ describe('classifyRun — what may be claimed, in order of strength', () => {
   });
 
   /**
-   * Verbatim stdout from the first autonomous run of the whole W9 chain (deploy 8700bdd, DVRF_v03,
+   * Verbatim stdout from the first autonomous run of the whole W9 chain (deploy 5c5a505, DVRF_v03,
    * sbin/diag_tracertbutton, sprintf at 0x500010 — the sink angr had just proven reachable). Every fixture above
    * was written by hand and carries a "Remote debugging using" line that gdb -batch never actually prints, so all
    * of them passed while the real thing was misread. It attached, set the breakpoint, and the target ran to

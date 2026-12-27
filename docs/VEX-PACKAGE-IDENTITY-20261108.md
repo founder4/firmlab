@@ -81,7 +81,7 @@ statuses preserve row count/severity/proof/channel. Legacy absent-identity and
 empty upstream identity cases preserve old behavior. Pure matching tests also
 cover qualifier/subpath equality and malformed firmware-controlled input.
 
-Executed from the assigned worktree based on `304e663`:
+Executed from the assigned worktree based on `584dd11`:
 
 - `pnpm --filter @firmlab/core build` passed before API consumption.
 - `pnpm --filter @firmlab/api test sbom vendor-vex-discover findings-normalize`:

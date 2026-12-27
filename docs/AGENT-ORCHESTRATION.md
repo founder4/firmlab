@@ -10,9 +10,9 @@ work order: (1) reconcile this checkpoint and the lint gate, (2) re-run the stor
 the deployed images, (3) the bounded code items below. AGENTS.md's standing Codex designation is not edited by
 this order; it governs this session's work only.
 
-Correction to the 2026-11-09 entry below, which is preserved as written: `c2923e6` and `da3d24f` are no
-longer unpublished — `origin/main` is at `da3d24f`, and the deployed container's `/health` reports build
-`da3d24f`, so repository, remote and deployment agree as of today. `pnpm biome` is green again: `biome.json`
+Correction to the 2026-11-09 entry below, which is preserved as written: `a4c7578` and `f5936f0` are no
+longer unpublished — `origin/main` is at `f5936f0`, and the deployed container's `/health` reports build
+`f5936f0`, so repository, remote and deployment agree as of today. `pnpm biome` is green again: `biome.json`
 now ignores only the two files the Impeccable hook regenerates (`hook.cache.json`, `hook.pending.json`);
 Biome 1.9 honours `.gitignore` but not `.git/info/exclude`, where the hook lists them.
 
@@ -23,7 +23,7 @@ research images, sequentially, after the SBOM refresh. All 26 jobs finished `don
 `~/.local/state/firmlab/research-rerun-20261123/`.
 
 Bounded code work, done by three Claude subagents in isolated worktrees and integrated here by cherry-pick (their
-worktrees were based on `da3d24f`, not on the coordinator's HEAD — verify a child's base before trusting its gate
+worktrees were based on `f5936f0`, not on the coordinator's HEAD — verify a child's base before trusting its gate
 output):
 - scanner integrity walks: no behaviour change needed; inventory and tests in
   `SIGNATURE-CHECKSUM-BOUNDS-20261123.md`. New backlog item: RKFW dense-magic amplification.
@@ -36,9 +36,9 @@ output):
 Full validation on the integrated `main`: `pnpm check`, `pnpm test` (core 820, API 3,473 + 14 skipped, web 950,
 scripts 349), `pnpm build` and `pnpm biome` all passed.
 
-Follow-up, operator-authorized the same day: `main` pushed (`da3d24f..70a07cb`); `scripts/deploy.sh` (no
+Follow-up, operator-authorized the same day: `main` pushed (`f5936f0..0f155f7`); `scripts/deploy.sh` (no
 `--tools`, reusing `firmlab-tools:latest`) rolled out image `e332e7a59e74` with 0 active jobs, and `/health` serves
-`70a07cb`. Only the application container was recreated; Tailscale, Traefik, host network and the host itself were
+`8e9e0c7`. Only the application container was recreated; Tailscale, Traefik, host network and the host itself were
 not touched. The 14 Renode SVDs were then provisioned into the deployed data root (`/data/renode-svd`, 14 of 14
 sha256 equal to those in `RENODE-SVD-PROVISIONING-20261123.md`). One bounded, operator-authorized Renode run then
 used them (job `52f1b3f6`, Zephyr STM32L072, 15 s): booted on usart2, `confirmed_in_emulation`, the SVD served
@@ -52,9 +52,9 @@ and cleanup of old Orca sessions. The current chat is named **main · Coordinado
 is `codex_a9aa012a_4bf5_4ff9_9bdb_c6a76a434d4f`. No Run is bound to it. Historical campaign deadlines and
 authorization remain expired; this review does not start a new campaign.
 
-After fetching origin, the starting checkout was clean at `da3d24f`, two commits ahead of `origin/main`
-(`8795890`). The seven formerly uncommitted runtime-hardening files are now preserved in `c2923e6`;
-`da3d24f` records the narrow existing provider-status design exception. These two commits remain unpublished.
+After fetching origin, the starting checkout was clean at `f5936f0`, two commits ahead of `origin/main`
+(`8795890`). The seven formerly uncommitted runtime-hardening files are now preserved in `a4c7578`;
+`f5936f0` records the narrow existing provider-status design exception. These two commits remain unpublished.
 This checkpoint supersedes the older working-tree and deployment snapshots below.
 
 Orca now lists only the main FirmLab workspace and this coordinator chat, with no child worktrees or project
@@ -66,7 +66,7 @@ in particular, release of `ctx_961de65975b2` returned `retained / user_takeover`
 of live processes or verified exit. Run history was not reset. The separate active Moovi project and the
 global floating shell were outside the cleanup boundary.
 
-Fresh validation on `da3d24f`: `pnpm check`, `pnpm test` (5,548 passed: core 813, API 3,446, web 950,
+Fresh validation on `f5936f0`: `pnpm check`, `pnpm test` (5,548 passed: core 813, API 3,446, web 950,
 scripts 339; 14 optional tests skipped) and `pnpm build` passed. The two Python Brotli patch tests passed;
 `pnpm audit` reported zero advisories. **`pnpm biome` failed** solely on the minified, ignored generated file
 `.impeccable/hook.cache.json`; its preceding invariant and agent-surface checks passed. This reproduces the
@@ -89,8 +89,8 @@ Re-running stored SBOM/research results still requires an explicit live-data tas
 ## Local main integration — 2026-11-08
 
 The operator authorized local integration after the campaign closed. `main` advanced by fast-forward from
-`0187ea1` to the campaign HEAD `58bd2da`, including its 50 commits on top of the existing tracking baseline
-`ac4bdbe`. This checkpoint adds documentation only. The campaign's original deadline remains historical.
+`3b9e1c1` to the campaign HEAD `a76e38e`, including its 50 commits on top of the existing tracking baseline
+`b4e7772`. This checkpoint adds documentation only. The campaign's original deadline remains historical.
 
 All seven pre-existing local files remain uncommitted. Six retain identical bytes and permissions; the local
 Brotli smoke changes in `scripts/security-runtime-smoke.py` merged cleanly with the upstream Python fallback,
@@ -115,8 +115,8 @@ this checkpoint never renews it. Use actual live Run ownership before any furthe
 ## GitHub synchronization — 2026-10-31
 
 The operator subsequently authorized synchronization with GitHub. Main now includes the security dependency
-update `4a7b2fa` and coordinator documentation `d079c84`, both pushed to `origin/main`. The three older
-tools/deploy changes are preserved in commit `179e7bc` on the published branch
+update `5e4a4c7` and coordinator documentation `60d8dd9`, both pushed to `origin/main`. The three older
+tools/deploy changes are preserved in commit `b5057e7` on the published branch
 [`wip/tools-promotion-hardening-20261031`](https://github.com/founder4/firmlab/tree/wip/tools-promotion-hardening-20261031),
 pending Debian 13 integration and real-container validation; they are not merged into main.
 
@@ -126,7 +126,7 @@ three additional WIP script tests; do not compare its counts as a loss of produc
 [CI workflow](https://github.com/founder4/firmlab/actions/workflows/ci.yml?query=branch%3Amain) records remote
 results per commit; an older failed run is not the verdict for this update.
 
-No deployment or live-data refresh was performed. The running application remains on `b79edd5`, so the published
+No deployment or live-data refresh was performed. The running application remains on `378b1f0`, so the published
 dependency fixes still require a separately authorized application rollout. Next priorities are in `BACKLOG.md`.
 The baseline review below is historical evidence; this synchronization checkpoint supersedes its Git/WIP state.
 
@@ -141,7 +141,7 @@ Observed state:
 
 - Main workspace: `~/Proyectos/firmlab`, Orca ID
   `20bb4a22-e011-4a23-810f-3331b004eee8::~/Proyectos/firmlab`.
-- After `git fetch origin`, `main` and `origin/main` both point to `b51c984` (0 ahead / 0 behind).
+- After `git fetch origin`, `main` and `origin/main` both point to `474a0a4` (0 ahead / 0 behind).
   The working tree has local changes; do not describe it as clean.
 - Three pre-existing modified files are preserved: `Dockerfile.tools`, `scripts/deploy.sh`,
   `scripts/deploy-grype-refresh.test.mjs`. They came from the settled tools-hardening task
@@ -150,7 +150,7 @@ Observed state:
   This terminal has no bound Run. The latest historical Run `run_1f10ea3348fc` has ten completed tasks,
   nine released worker terminals and one user-owned retained terminal with unverifiable liveness.
   Preserve that retained ownership; no historical Run was adopted, reset or extended during this review.
-- The running `firmlab` container is healthy, image `c03e9c7edc68…`, build `b79edd5`.
+- The running `firmlab` container is healthy, image `c03e9c7edc68…`, build `378b1f0`.
   The only commit between that build and HEAD is documentation. It publishes no host port;
   `firmlab-view` publishes `127.0.0.1:8899`. Health reports the trusted-proxy deployment mode.
   Authentication at the external proxy was not retested.

@@ -9,7 +9,7 @@ recovered result must retain the original prefix and its calls. The original
 12 real-tool cases remain covered alongside the added inline-data regression.
 
 Scope: independently verify and repair review findings 1.2–1.4 from
-`review-rp2350.md`, based on clean editing worktree commit `6f35be5`.
+`review-rp2350.md`, based on clean editing worktree commit `8801906`.
 The existing instruction-width stepping and actual `bytesExamined` fix is retained.
 Only the two PICOBIN RISC-V provider modules, their tests, and this report change.
 

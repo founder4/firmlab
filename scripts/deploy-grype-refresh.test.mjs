@@ -922,7 +922,7 @@ for (const from of ['private/unexpected:local', '${UNKNOWN:-private/fallback:loc
   });
 }
 
-// Provenance review regressions: tested red against 2046e15 before the implementation change.
+// Provenance review regressions: tested red against 436c5b0 before the implementation change.
 for (const kind of ['external', 'ignored', 'symlink']) {
   for (const when of ['baseline', 'build']) {
     test(`provenance refuses ${kind} recipe before mutations (${when} mutation hook)`, async () => {

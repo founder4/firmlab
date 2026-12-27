@@ -68,9 +68,9 @@ the only accepted active attempts. Do not duplicate them. All three providers ha
 
 ## Integration and next priorities
 
-Main HEAD before this handoff documentation: `86c2d7f`; prior docs `f914081`, validated baseline `55b5dff`.
+Main HEAD before this handoff documentation: `047d575`; prior docs `3ff8cd6`, validated baseline `b1b8b34`.
 No first-wave implementation commit integrated yet. Main clean before handoff docs. Child branches base
-`f914081`/same implementation baseline. Review then cherry-pick settled commits one at a time; preserve
+`3ff8cd6`/same implementation baseline. Review then cherry-pick settled commits one at a time; preserve
 unrelated changes. Coordinator owns BACKLOG and campaign docs, not active worker source ownership.
 
 First integrate/review Settings commit and Claude result when ready, build core then run full

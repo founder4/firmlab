@@ -2,10 +2,10 @@
 
 Target: the remaining BACKLOG limitation that the PICOBIN RISC-V temporary decoder view picks its exact
 Zba/Zbs candidates by one linear width walk, which cannot tell inline data from code. Clean writing worktree at
-`eab54cc`; ownership limited to `apps/api/src/providers/picobin-riscv{,-decoder-view}.ts`, their tests, and
+`508311f`; ownership limited to `apps/api/src/providers/picobin-riscv{,-decoder-view}.ts`, their tests, and
 this report. No helper workers. Backlog triage, integration and final gates belong to the coordinator.
 
-The `2046e15` safety contract (`RP2350-DECODER-EVIDENCE-SAFETY-20261108.md`) is unchanged: the whole-result
+The `436c5b0` safety contract (`RP2350-DECODER-EVIDENCE-SAFETY-20261108.md`) is unchanged: the whole-result
 acceptor `acceptPicobinDecoderRecovery` was not edited, and neither were source byte/width/overlap checks,
 graph and call preservation, refusal of irrelevant/nonprogressing views, restoration beyond the block display
 cap, or completion/failure/source-availability accounting. This change only decides **which proposals reach the
@@ -22,7 +22,7 @@ The real Finding 1A fixture (64 zero bytes; offset 0 `11a00300130533100128b316a0
   then a missing continuation at `0x1000000a`. The c.jal target is `0x10000018`, as the safety report found.
 - The legacy linear walk proposes offsets 6 and 10. Offset 6 is phase-lost: the walk read the inline halfword
   `0300` at 2 as a 32-bit start, so `33100128` straddles the ADDI's high parcel and the compressed call.
-- At `eab54cc` the whole acceptor correctly refuses that view: no substitution, ADDI and call retained, entry
+- At `508311f` the whole acceptor correctly refuses that view: no substitution, ADDI and call retained, entry
   function not completed (`functionsCompletedTotal: 0`).
 - A hand-built view replacing **only** offset 10, run through the same pinned radare2, decodes
   `j`, `addi` (`13053310`), `jal 0x10000018` (`0128`), the anchor at `0x0a` and `ret` at `0x0e`, with block
@@ -88,7 +88,7 @@ not part of the Finding 1A fixture.
 
 ## Cases covered
 
-Baseline-red against `eab54cc` sources (14 cases fail there; all pass after):
+Baseline-red against `508311f` sources (14 cases fail there; all pass after):
 
 - real S1: whole view previously refused, now admitted with offset 6 withheld; real labelled synthetic variant;
 - mock S1 using the pinned tool's rows: the view must leave bytes 0–9 untouched and replace only `0x0a`;

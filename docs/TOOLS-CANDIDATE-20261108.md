@@ -12,7 +12,7 @@ limpio.
 | Ref | ID | Qué es |
 |---|---|---|
 | `firmlab-tools:latest` | `sha256:2d0aba372d9d…` | **Ya es Debian 13 arm64.** Creada el 2026-11-04 a partir de `Dockerfile.trixie` (`GRYPE_DB_REFRESH=2026-11-04T21:43:17Z`) |
-| `firmlab-firmware:latest` | `sha256:76f8e015d2f0…` | La app de `ac4bdbe` sobre esa base; es la que ejecuta el contenedor `firmlab` |
+| `firmlab-firmware:latest` | `sha256:76f8e015d2f0…` | La app de `b4e7772` sobre esa base; es la que ejecuta el contenedor `firmlab` |
 | `homelab-rollback/firmlab-tools:20261022-pre-trixie` | — | **ausente** (`RETAINED_IMAGE` por defecto de la receta) |
 | `homelab-candidate/renode:trixie-20261022` | — | **ausente** (`RENODE_IMAGE` por defecto) |
 
@@ -47,8 +47,8 @@ base (`renode --version`: ReleaseHeadless, .NET 8.0.32). Las capas apt/pip/AFL++
 | Ref | ID | Origen |
 |---|---|---|
 | `firmlab-campaign-20261108/tools:trixie-304e663` | `sha256:bc60ba22a951…` | `docker build` manual con las dos sustituciones, `GRYPE_DB_REFRESH=campaign-20261108-2026-11-08T03:02:29Z` |
-| `firmlab-campaign-20261108/tools:trixie-caf2355` | `sha256:210f116594f2…` | `scripts/tools-candidate.sh` (primera versión, `caf2355`), mismas entradas, `GRYPE_DB_REFRESH=campaign-20261108-script-run` |
-| `firmlab-campaign-20261108/firmware:trixie-304e663` | `sha256:758b44ca5e14…` | `Dockerfile.firmware` desde `git archive 304e663` con `TOOLS_IMAGE=…/tools:trixie-304e663` |
+| `firmlab-campaign-20261108/tools:trixie-caf2355` | `sha256:210f116594f2…` | `scripts/tools-candidate.sh` (primera versión, `9206445`), mismas entradas, `GRYPE_DB_REFRESH=campaign-20261108-script-run` |
+| `firmlab-campaign-20261108/firmware:trixie-304e663` | `sha256:758b44ca5e14…` | `Dockerfile.firmware` desde `git archive 584dd11` con `TOOLS_IMAGE=…/tools:trixie-304e663` |
 
 Reproducibilidad: las dos candidatas tienen 27 capas y **sólo difieren en la última** (la base Grype). Las 21
 primeras coinciden con `firmlab-tools:latest`; de la 22 (`/opt/ghidra`) en adelante difieren, por el motivo

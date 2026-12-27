@@ -1,6 +1,6 @@
 # Trabajo de backlog retomado — 3 de octubre de 2026
 
-Tras la petición del usuario se retomó el proyecto desde `1461c43`, con el checkout limpio. El journal anterior
+Tras la petición del usuario se retomó el proyecto desde `962e5fa`, con el checkout limpio. El journal anterior
 seguía en `deadline` (20:35:13Z del día 2), sin nuevas observaciones ni avances posteriores en Git. Eso no prueba
 un nuevo fallo técnico de cuota; tampoco prueba trabajo durante la noche. Esta sesión es trabajo solicitado
 ahora, con Run `run_5432c0122c21`, no una extensión del ensayo de cuatro horas ni un ensayo de resistencia.
@@ -10,15 +10,15 @@ ahora, con Run `run_5432c0122c21`, no una extensión del ensayo de cuatro horas 
 - VEX/CSAF: grupos `first_affected`, `last_affected` y `first_fixed` pasan a contarse como semántica no soportada,
   con ejemplos acotados en orden documental. Llegan a cobertura y omisiones de veredictos sin convertirse en
   rangos ni afirmaciones exactas. Conservan los conflictos reales y la compatibilidad con documentos antiguos.
-  Commit `d815773`.
+  Commit `3a1c3a8`.
 - switch-family: el resultado se agrega sobre todos los ficheros leídos antes de compactarlo. Se conservan
   detalles de señales, near misses, truncado, registros descartados y fronteras pendientes; se omiten los de
   lecturas completas sin señales. Los recuentos de examinados/bytes/inputs permanecen completos, los campos
   nuevos son opcionales y la UI distingue detalles omitidos de ficheros no escaneados. `deferred` aparece una
-  sola vez en `overall`. La compactación es idempotente. Commit `204e82d`.
+  sola vez en `overall`. La compactación es idempotente. Commit `d9324cc`.
 - Selección VEX: nombres que identifican documentos VEX/CSAF preceden a JSON aceptados sólo por el nombre
   de un directorio, antes de caps de ficheros y bytes. Desempate por ruta original en orden code-unit, conteos
-  y rechazos sin cambios, regla registrada en cobertura y tipada como opcional en el cliente. Commit `b4450aa`. Tests de filesystem
+  y rechazos sin cambios, regla registrada en cobertura y tipada como opcional en el cliente. Commit `1683451`. Tests de filesystem
   conservan el documento real aunque haya más candidatos genéricos que plazas. El inventario sigue acotado.
 
 ## Evidencia

@@ -76,7 +76,7 @@ was opened or rewritten for this task.
 
 ## Validation and evidence
 
-Base: `f650b3d84c8c058b1c6ac2b45ee4cc81417a73af`. Before implementation, an API test using the complete independently
+Base: `d81f30f4587fefe2177435365781fff1f622dbf5`. Before implementation, an API test using the complete independently
 packaged mkimage NOR fixture failed: expected `verified`/99, got `consistent`/85 and `not_verified`.
 The fixture is the same inert 257-byte payload/envelope pinned in the BootROM parser tests, with full-file
 SHA-256 `e90664dda0beec0b9af8e8dfc17a693407e711128caef3e75f0059815464c9e9`; this is fixture provenance,

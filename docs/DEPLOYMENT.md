@@ -207,7 +207,7 @@ decidió (`source: override | environment | default`) y de lo que diría el ento
 guarda un `0` y gana al entorno).
 
 **Instantánea histórica de flags del homelab**, leída el 2026-10-04 con `docker inspect firmlab` y
-`GET /api/settings/flags` (build `7b6113e`, sin cambiar nada; no representa por sí sola el estado actual):
+`GET /api/settings/flags` (build `2cf1fdb`, sin cambiar nada; no representa por sí sola el estado actual):
 
 | Flag | Efectivo | Decidido por |
 |---|---|---|
@@ -276,8 +276,8 @@ de hace ocho meses no es la misma afirmación que cero CVE contra la de hoy.
 
 ## Evidencia histórica y propuesta no aplicada: red host, captura y aislamiento (2026-09-28)
 
-> **Esto NO es lo que corre hoy.** Revalidado el 2026-10-06 (build desplegada `f0c074a`, dos commits detrás del
-> `HEAD` auditado `3615c1a`): `~/homelab/firmlab/docker-compose.yml` y el contenedor desplegado usan la red bridge
+> **Esto NO es lo que corre hoy.** Revalidado el 2026-10-06 (build desplegada `0535bbc`, dos commits detrás del
+> `HEAD` auditado `e2d542a`): `~/homelab/firmlab/docker-compose.yml` y el contenedor desplegado usan la red bridge
 > **`proxy_net`**, sin `NET_ADMIN`/`NET_RAW`,
 > sin `security_opt` (no hay `seccomp-firmlab.json` junto al compose), con `FIRMLAB_HOST=0.0.0.0` detrás de
 > Traefik y sin puertos publicados en el host. Consecuencias medidas el 2026-10-04 en ese contenedor:
@@ -388,7 +388,7 @@ Con ella promovida, `scripts/deploy.sh --tools` elige `Dockerfile.trixie` y, ant
   candidata pierde uno que la actual respondía. Un sondeo ausente en ambas es degradación informada, no regresión.
 
 **El inventario no sustituye al smoke real.** Comprueba presencia y una respuesta acotada, lo mismo que el panel de
-capacidades: `analyzeHeadless` sólo se busca en el PATH. La candidata Debian 12 x86_64 de `00c6ad1` respondió los
+capacidades: `analyzeHeadless` sólo se busca en el PATH. La candidata Debian 12 x86_64 de `c346f4a` respondió los
 28/28 sondeos, contó 108 reglas FwHunt y validó offline la base Grype v6. Después pasó
 `security-runtime-smoke.py`: Ghidra produjo pseudocódigo no vacío para 40 funciones ARM64, angr ejecutó un paso
 simbólico, AFL++/QEMU produjo cobertura y mitmproxy completó HTTP, HTTPS y la lectura del flujo guardado. También

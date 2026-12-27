@@ -52,7 +52,7 @@ tiempo de ejecución**, siempre que un operador lo haya aprovisionado antes y el
 - Qué cambia el SVD en el comportamiento de periféricos o en el arranque **no se ha medido** (sin firmware real en
   esta tarea).
 
-## Inventario medido (Renode 1.17.0 en `firmlab-firmware:latest`, revisión `da3d24f`)
+## Inventario medido (Renode 1.17.0 en `firmlab-firmware:latest`, revisión `f5936f0`)
 
 El backlog decía 13 (contado con Renode 1.16.1). En la instalación actual: **15 ficheros de plataforma** con
 `ApplySVD`, **14 URL distintas** (`STM32F7x6` lo comparten `stm32f746` y `stm32f777`); siguiendo `using`,
@@ -96,7 +96,7 @@ ni se añaden al repositorio.
 
 ## Qué se validó
 
-Todo contra `firmlab-firmware:latest` (`da3d24f`, Renode 1.17.0) en contenedores `docker run --rm --network none`
+Todo contra `firmlab-firmware:latest` (`f5936f0`, Renode 1.17.0) en contenedores `docker run --rm --network none`
 con el `dist` candidato de la API montado de solo lectura sobre `/app/apps/api/dist`, el directorio de datos de
 prueba montado en `/data` (solo lectura) y un listener Node en `127.0.0.1:9` — el puerto al que `OFFLINE_RENODE_ENV`
 apunta todos los proxies — que registra cada conexión y su primera línea (el método del 2026-10-02). Ni la imagen

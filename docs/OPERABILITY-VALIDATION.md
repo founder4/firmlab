@@ -83,7 +83,7 @@ Orca y sus terminales fueron liberadas.
 
 Pregunta: ¿la reparación `FIRMLAB_EMU_REPAIR` (entrada `sysinit` antes de `rcS` que ejecuta el
 `/etc/rc.d/iptables-stop` del propio firmware) llega a ejecutarse en la imagen WR940N real (`c42ab6f2`,
-sha256 `42f5c291e2f8…`)? Entorno desechable: contenedor `firmlab-firmware:latest` (`7b6113e`) con `--network none`,
+sha256 `42f5c291e2f8…`)? Entorno desechable: contenedor `firmlab-firmware:latest` (`2cf1fdb`) con `--network none`,
 volumen de datos montado `:ro`, copia del rootfs en `tmpfs`, `restrict=on` en QEMU. Sin despliegue, sin escritura
 en la base ni en el corpus, sin descarga y sin salida de red del invitado (0 destinos externos en ambas pasadas).
 

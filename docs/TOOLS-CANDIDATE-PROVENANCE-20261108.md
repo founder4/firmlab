@@ -1,12 +1,12 @@
 # Tools candidate recipe provenance — 2026-11-08
 
-Run `run_4723fc97d2d6`, task `task_dbe178c7a6b0`, isolated writing checkout based on `2046e15`.
+Run `run_4723fc97d2d6`, task `task_dbe178c7a6b0`, isolated writing checkout based on `436c5b0`.
 Scope is the candidate script, shared helper, recording-shim suite and the two candidate reports.
 `deploy.sh`, API/core/web, deployment, corpus/database, stored lanes and host/network configuration are unchanged.
 
 ## Independently reproduced defects
 
-Read the external `review-tools-integrated.md` before changing source. Against the original `2046e15`
+Read the external `review-tools-integrated.md` before changing source. Against the original `436c5b0`
 scripts, isolated fixtures independently reproduced:
 
 - External, Git-ignored and HEAD-tracked symlink recipes could change during the mocked build and still receive
@@ -125,7 +125,7 @@ gate. Promotion, deployment, dependency refresh and cleanup remain outside this 
 
 ## Clean-source real cached rerun and retained refs
 
-Built successfully from clean `62a2c7c88b93f16ea69710ede004f114c43d963a`, explicitly using the absolute path
+Built successfully from clean `569599a83e7b780bb0232cf470f77cf5ef65875e`, explicitly using the absolute path
 of the original tracked recipe:
 
 ```bash
@@ -145,7 +145,7 @@ The raw recipe blob is `ab290d87a3340d4f7e36e959a29c2783cdcbaa3a`, and the clean
 The refresh key deliberately reuses the prior cached Grype layer; this validates the changed recipe/path,
 mutation-manifest and acceptance path, not a new database download or dependency refresh. All 27 filesystem
 layers exactly match accepted `hardening-c6e4fbb` (`sha256:4d35e3ef…`). The sole difference within Docker
-inspect's `.Config` is `Labels.org.opencontainers.image.revision`, now `62a2c7c…`. The final layer remains
+inspect's `.Config` is `Labels.org.opencontainers.image.revision`, now `569599a…`. The final layer remains
 `sha256:f46c06218786dd82d545f7bb035f58ccc7193c63e7144ba97c3a5f7320d86e9e`.
 No expensive functional smoke was repeated because the filesystem layers are identical.
 

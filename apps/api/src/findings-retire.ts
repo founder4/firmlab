@@ -10,7 +10,7 @@
  *
  * **The instance that forced this.** Measured 2026-08-11: four `symreach:lib/lib*.so` rows across three images,
  * written the day before by a probe queue that let uClibc's shared objects through (`isRunnableElf` read
- * `PT_INTERP` as "this is a program", and the C library carries one). `43b8d75` fixed the queue, which means
+ * `PT_INTERP` as "this is a program", and the C library carries one). `489720b` fixed the queue, which means
  * those four sources are now unplannable by construction — so nothing will ever re-sync them, and they go on
  * reporting an inconclusive reachability verdict for a question a shared library cannot be asked at all.
  *

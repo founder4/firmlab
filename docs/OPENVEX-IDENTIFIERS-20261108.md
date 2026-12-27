@@ -136,7 +136,7 @@ remain `conflicting`.
 
 ## Validation
 
-The initial 62-case new suite ran against the unchanged `eab54cc` parser: **57
+The initial 62-case new suite ran against the unchanged `508311f` parser: **57
 failed / 5 passed** (`pnpm --filter @firmlab/core test
 vendor-vex-openvex-identifiers`, diagnostic `/tmp/openvex-baseline-red.log`).
 Later additions cover the exported decision, pinned official product/sample

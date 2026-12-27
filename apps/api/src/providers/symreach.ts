@@ -115,7 +115,7 @@ export interface SinkResult {
  *
  * `request` is the one that earns this type. It is a defect in the CALLER, and it must never reach the findings
  * ledger as a capability limit: a `blocked_by_platform` row reading *"the deployment could not answer it"* is
- * precisely how `a20f2850`'s bug hid. W9 asked about `system/popen/execve` under the default `unsafe-copy` policy,
+ * precisely how `9c7ebf5a`'s bug hid. W9 asked about `system/popen/execve` under the default `unsafe-copy` policy,
  * which kept nothing, and the resulting row blamed a deployment that had proven the very same sink reachable in
  * the very same binary eleven seconds earlier on the manual route. An honest-sounding row absorbed the blame, and
  * the only reason it was caught is that a human happened to have run the manual probe minutes before.

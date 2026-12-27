@@ -22,7 +22,7 @@ claim of integrity, authenticity, execution, or global cleanliness for omitted r
 Evidence directory (outside Git):
 `~/orca/campaign-evidence/unlisted-legacy-checksums-20261108`.
 
-The baseline is Git commit `b2929063c7f6b2e6de5e940710e5a36cb6b994f5`. All baseline core source files were extracted
+The baseline is Git commit `ba9b7f2ccc24c5b8343340355f7aa1ef336fe733`. All baseline core source files were extracted
 from Git and compiled, rather than copying a standalone `signatures.js` with missing dependencies. The complete
 current compiled core is copied separately. Both trees, scripts, and inert fixture files are mounted read-only
 at `/proof`; the only writable external bind is the evidence output directory at `/out`. The existing local image
@@ -85,7 +85,7 @@ universal complexity claim. No live firmware, corpus, external tool behavior, de
 
 ## Coordinator integration and independent acceptance
 
-Integrated as `59c7c6d4c5dc22a54d30a8f1834d9b93d85911fc`. All four repository gates passed at 07:51:22 CET:
+Integrated as `5be834a670605a5118422fceaa39b4718820840e`. All four repository gates passed at 07:51:22 CET:
 `pnpm check`, `pnpm test` (5,548 passed, 14 external opt-ins skipped), `pnpm build`, `pnpm biome`.
 The coordinator verified all 378 writer input hashes and replayed the writer probe against its fresh integrated
 compiled core in actual Node 22 offline/read-only: all 432 comparisons and source-byte/work assertions passed.

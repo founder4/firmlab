@@ -82,7 +82,7 @@ The coordinator owns any backlog update; this worker did not edit the backlog.
 ## Validation
 
 The new 35-case core branch suite fails against isolated source from base
-`fb1e765`: 17 failed / 18 passed. The original checkout was not overwritten.
+`a324f16`: 17 failed / 18 passed. The original checkout was not overwritten.
 The earlier 32-case version also failed before implementation (14 failed).
 
 Executed in this writing worktree:
@@ -142,7 +142,7 @@ string source-path argument. Correcting both and explicitly checking the persist
 path required no product change. The script, final JSON and initial diagnostics
 are retained as `csaf-branch-built-real*` in the campaign's
 external state directory. All four repository gates passed at integrated commit
-`744b3ae` (5,196 tests); later integrations require their own final gates.
+`5513488` (5,196 tests); later integrations require their own final gates.
 
 The persisted document summary was then rendered by the current production web
 build in Chromium: EN/ES, dark/light, and 320/390/1440 px (12 cases). A disposable

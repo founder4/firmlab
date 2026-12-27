@@ -8,9 +8,9 @@ despliegue, descarga de firmware, investigación externa o escritura sobre el co
 
 | Superficie | Evidencia de esta revisión | Consecuencia |
 |---|---|---|
-| Checkout | `main`, HEAD `2eb659a`, limpio al iniciar | Base concreta para las próximas tareas |
+| Checkout | `main`, HEAD `774ca8e`, limpio al iniciar | Base concreta para las próximas tareas |
 | Referencia remota local | `origin/main` está 81 commits por detrás; no se hizo fetch | Es un dato de la referencia local, no una verificación del servidor remoto |
-| Despliegue | `deploy.sh --check` y `/health` coinciden en `679f267`; salud `ok` | El contenedor está 81 commits por detrás de HEAD; la salud no demuestra que incorpore los cambios |
+| Despliegue | `deploy.sh --check` y `/health` coinciden en `2771152`; salud `ok` | El contenedor está 81 commits por detrás de HEAD; la salud no demuestra que incorpore los cambios |
 | Red efectiva | Docker: `NetworkMode=proxy_net`, sin puertos publicados; API interna `0.0.0.0` | Coincide con el modo homelab del inicio de DEPLOYMENT, no con su sección de red de host del 28 de septiembre |
 | Orca | 1.4.219, runtime conectado; un único worktree del proyecto | Crear hijos separados antes de editar en paralelo |
 | Última entrega | Run `run_5432c0122c21`, dos tareas terminadas | No reabrir sus Dispatches ni atribuirles trabajo nuevo |

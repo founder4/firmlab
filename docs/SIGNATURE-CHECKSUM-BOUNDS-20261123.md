@@ -117,7 +117,7 @@ pays payload-sized work*, 7 tests):
   every listed row equal the uncapped scan. Sum bytes are the same for every cap and at most 2 × length.
 - A nonzero sum stays listed as `consistent` under every cap. A broken header is rejected, counted in
   `rejectedByRule`, and never reaches the sum.
-- `maxHits: NaN` on a Sercomm image equals `maxHits: 5000` (the legacy listing, bbc8872).
+- `maxHits: NaN` on a Sercomm image equals `maxHits: 5000` (the legacy listing, 874c348).
 - For every registry rule, per-match work on raw magic is equal at 80 and 160 KiB and at most 0x5000.
   **RED check:** temporarily widening RKFW's window to `buf.length` fails it with
   `rkfw: expected 140363 to be 57803`. Reverted.
@@ -126,7 +126,7 @@ pays payload-sized work*, 7 tests):
   ~192 KiB per header that a payload walk would add. Per header the work stays within 4 × header size + 256. Only
   the first row is listed under `maxHits: 0`, all 8 uncapped, none rejected.
 
-**Compiled old/new comparison:** baseline `da3d24f` `dist/` against this change, on 10 inert fixtures (Sercomm
+**Compiled old/new comparison:** baseline `f5936f0` `dist/` against this change, on 10 inert fixtures (Sercomm
 valid / 64 other magics / bad sum / bad header / shifted, 16 stacked uImages, dense RKFW, RKFW with RKAF, dense
 DNI, mixed magics) × 8 caps × 3 `highConfidenceOnly` settings. All **240** whole-result `JSON.stringify` and
 `inferIdentity` comparisons are identical, and every buffer's SHA-256 is unchanged. Compiled `signatures.js`

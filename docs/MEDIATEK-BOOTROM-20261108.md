@@ -159,7 +159,7 @@ rejects `hdroffset=4`; this parser is deliberately stricter than that verifier. 
 
 ## Regression validation and limits
 
-Before implementation the new tests failed against base `d146035` (missing helper and rules: 40 failed /
+Before implementation the new tests failed against base `b337b3e` (missing helper and rules: 40 failed /
 128 passed across the two files, `baseline-red.log`). The helper tests cover every truncation length of two real
 layouts, a one-bit flip at every one of the `0x900` header bytes (only the free load-address word survives),
 named endian/magic/version/size/copy/type/media/NAND/signature-type/BROM_CFG/load-address-zero refusals,

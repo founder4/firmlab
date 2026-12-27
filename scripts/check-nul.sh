@@ -3,7 +3,7 @@
 # Refuse a literal NUL byte in a tracked source file.
 #
 # This is the third trap in CLAUDE.md, and it is here because it caught two real instances the day it was written:
-# one introduced by `compmap.ts` in 8b159f6 (`\`${from}\0${to}\`` as a composite map key) and one in
+# one introduced by `compmap.ts` in 4154be9 (`\`${from}\0${to}\`` as a composite map key) and one in
 # `run-summary.ts` (a sentinel for the image-wide bucket). Both had shipped through every gate the project has.
 #
 # What makes it worth its own check is that NOTHING ELSE catches it. tsc compiles it, biome formats it, vitest runs

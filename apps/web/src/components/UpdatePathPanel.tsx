@@ -9,7 +9,7 @@
  * **Why the chain is the point.** `sbin/sysupgrade` is OpenWrt's update entry point and it verifies nothing in its
  * own text: it opens with `. /lib/functions.sh` and `include /lib/upgrade`, and the `ucert -V` that authenticates
  * the image lives in `lib/upgrade/fwtool.sh`. Read a file at a time, the entry point looks like an updater with no
- * verification at all — a false negative manufactured by the unit of analysis. `d485237` taught the provider to
+ * verification at all — a false negative manufactured by the unit of analysis. `c199e43` taught the provider to
  * follow `source` edges and credit a script with what the files it reads do; without this panel a reader sees the
  * corrected findings and never the chain that corrected them, which is the same as being asked to trust it.
  *

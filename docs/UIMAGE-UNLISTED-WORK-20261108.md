@@ -48,7 +48,7 @@ not ask for a hit it does not show. An unlisted header that looks valid says not
 **Unit regression** (`packages/core/test/signatures.test.ts`, suite *unlisted uImage matches skip the payload
 CRC, nothing else*). It counts indexed reads through a transparent `Proxy` over the caller's buffer (typed-array
 methods bound to the real target; no production hook) and never asserts on time. Against the pre-change
-`signatures.ts` (765235c) the three read-bound cases and the registry-hook case fail —
+`signatures.ts` (bc5be8d) the three read-bound cases and the registry-hook case fail —
 `expected 680009 / 2248397 / 4339598 to be less than 393216` (6 × length) for 16 / 64 / 128 headers in 64 KiB,
 while the fixed scan reads under 3 × length — and every equality case passes, which
 is the point: they compare each capped scan (caps 0, 1, 16, 5000) with an uncapped control and require identical
@@ -77,7 +77,7 @@ kept as evidence.) Evidence in `~/orca/campaign-evidence/uimage-unlisted-work-20
 | file | sha256 |
 |---|---|
 | `scripts/uimage-unlisted-probe.mjs` | `e240a675a08c39852f28a82e3d01e14dc92cc86fe6e446814e96402a9f1c48df` |
-| `core-old/signatures.js` (765235c) | `c2c6e930cbe7e52b13ae99c1cb67416046caa258b66c9bc7ac81fd448b650964` |
+| `core-old/signatures.js` (bc5be8d) | `c2c6e930cbe7e52b13ae99c1cb67416046caa258b66c9bc7ac81fd448b650964` |
 | `core-new/signatures.js` (this change) | `86259c383d9af7c04f841a1b8a9a5305cdbfbd8e418801314e5770fde0bf28d4` |
 | `probe-result.json` | `e5fb419f9fb069f081349c00090d804fe413f0b799b6a40ffc894662f3a08b18` |
 

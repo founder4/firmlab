@@ -2,7 +2,7 @@
 
 This correction addresses Findings 1 and 3 in the independent integrated review
 `review-rp2350-integrated.md`. The separate writing checkout was clean at
-`7f1d1ff98c9711de937173c119e0484564f9c5db` before edits. Ownership is limited to
+`c16e84235155eb9f6d54668b0eb015e8ef158f81` before edits. Ownership is limited to
 the two PICOBIN RISC-V provider modules, their tests, and this report. No helper
 workers were used. Mapping/core, RTOS selection, runtime, web, VEX, backlog and
 integration gates belong to the coordinator or their separately assigned workers.

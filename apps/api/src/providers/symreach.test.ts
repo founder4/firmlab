@@ -238,7 +238,7 @@ describe('buildReachFindings — the honesty contract', () => {
 });
 
 /**
- * The conflation `a20f2850` paid for, pinned at the constructor.
+ * The conflation `9c7ebf5a` paid for, pinned at the constructor.
  *
  * That commit fixed the CALLER — W9 now says `as-given` for a command-exec question — and left the provider still
  * willing to blame the deployment for anything at all that went wrong. `blocked_by_platform` means *"the question

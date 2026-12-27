@@ -111,7 +111,7 @@ describe('readConsoleOutcome', () => {
 
   it('counts a marker as run only when the guest echoed it, not when it was typed', () => {
     // The typed line contains the marker. Treating presence as proof reports every step as done the instant it
-    // is sent, which is the shape of the result this rung had to retract in 3cc413d.
+    // is sent, which is the shape of the result this rung had to retract in 74160f7.
     const typedOnly = `# /etc/rc.d/iptables-stop; echo ${MARK.stopDone}\r\n`;
     expect(readConsoleOutcome(typedOnly).teardownRan).toBe(false);
   });
@@ -167,7 +167,7 @@ describe('consoleInterventions', () => {
   it('claims NO teardown in the control arm — the branch that must find nothing', () => {
     // Found by running the real control boot, not by a fixture: both arms echoed the same marker, so the control
     // reported `teardownRan: true` and listed "the firmware's own /etc/rc.d/iptables-stop was run" on the arm
-    // that ran nothing. Second false intervention claim on this rung; the first one was retracted in 3cc413d.
+    // that ran nothing. Second false intervention claim on this rung; the first one was retracted in 74160f7.
     const o = readConsoleOutcome(transcript({ before: 'DROP', after: 'DROP', teardown: 'control' }));
     expect(o.teardownRan).toBe(false);
     expect(o.policyBefore).toBe('DROP');

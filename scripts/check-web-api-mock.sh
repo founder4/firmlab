@@ -5,7 +5,7 @@
 # Every web test file used to build its own mock by spreading the real client — `{ ...actual.api, foo: vi.fn() }` —
 # naming the methods it happened to know about. Every method it did NOT name kept pointing at the REAL client, so a
 # call the component made and the file forgot issued a live `fetch` from inside jsdom. Five such calls were found and
-# fixed in 8cb4251, four of them through one shared child component, and they were invisible: an unmocked call that
+# fixed in 9ab84bd, four of them through one shared child component, and they were invisible: an unmocked call that
 # RESOLVES says nothing at all, and the suite was green throughout. `apps/web/src/test-api-mock.ts` now enumerates the
 # surface from the real client at runtime, so an omission names itself instead of reaching the network — but nothing
 # stopped the next test file from hand-writing the spread again, because the old shape still compiles and still passes.
@@ -212,7 +212,7 @@ if [ "$offenders" -gt 0 ]; then
   printf '        });\n' >&2
   printf '\033[1;33m[!]\033[0m A spread names the methods the file knows about and leaves every other one pointing at the\n' >&2
   printf '    REAL client, so a call the component makes and the test forgot issues a live fetch from jsdom. Five of\n' >&2
-  printf '    those were found and fixed in 8cb4251, and the suite was green the whole time.\n' >&2
+  printf '    those were found and fixed in 9ab84bd, and the suite was green the whole time.\n' >&2
   verdict=1
   exit 1
 fi

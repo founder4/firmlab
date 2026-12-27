@@ -46,7 +46,7 @@ confirmaciones de decisiones rutinarias mientras duerme.
 
 ## Estado recibido
 
-Base integrada: `55b5dff` en main, Git limpio. La sesión anterior implementó cancelación de jobs,
+Base integrada: `b1b8b34` en main, Git limpio. La sesión anterior implementó cancelación de jobs,
 presentación detallada de aislamiento y lectores Ghidra/funcdiff. Validación completa: 3.996 tests
 (core380/API2796/web751/scripts69), check/build/biome y QA de sockets, QEMU real pausado y navegador.
 Evidencia y límites: `docs/OPERABILITY-VALIDATION.md`.
@@ -123,8 +123,8 @@ ceder propiedad. No dejar agentes reclamables sin decisión ni cerrar terminales
 - 23:31Z: Claude emite `worker_done` válido con commit `9b76862` en `overnight-http-abort`
   (Task `task_4772cd612237`, Dispatch `ctx_502847e78ccc`). Delivery `delivery_65831cbd945f` procesado y acked.
 - Integración en main secuencial y limpia:
-  - Cherry-pick Codex `d97e7e6` como `e7f8f5e` (`fix(settings): keep agent controls readable on mobile`).
-  - Cherry-pick Claude `9b76862` como `5c664fb` (`feat(api): abort job-owned research and web-probe HTTP on cancellation`).
+  - Cherry-pick Codex `d97e7e6` como `260c3ef` (`fix(settings): keep agent controls readable on mobile`).
+  - Cherry-pick Claude `9b76862` como `08ca186` (`feat(api): abort job-owned research and web-probe HTTP on cancellation`).
 - Validación completa de la tanda integrada:
   - `@firmlab/core` construido primero.
   - `pnpm check`: limpio en los 3 paquetes (core, api, web).
@@ -152,11 +152,11 @@ ceder propiedad. No dejar agentes reclamables sin decisión ni cerrar terminales
 - Antigravity coordina el Run `run_ed63045bd51e` en main (`term_3d93fd95-87f9-4df8-841b-a37e8b41611b`).
 
 ### Ola 2 integrada y validada (2026-10-02 01:46 UTC+2)
-- Claude completó `task_dd0b280aa7fe` (`ctx_b282d2c5ecef`) con commit `04c7745`, integrado en main como `dbb39d4`:
+- Claude completó `task_dd0b280aa7fe` (`ctx_b282d2c5ecef`) con commit `04c7745`, integrado en main como `03669ef`:
   - `SimulationMenu.tsx` lee `api.chipsecResult(imageId)` y `api.renodeResult(imageId)` al montar cuando el plan ofrece esas recetas.
   - Vistas `ChipsecResultView` y `RenodeResultView` compartidas para corrida en vivo y resultado guardado; oculta el guardado cuando hay resultado activo de la misma clase.
   - 7 tests unitarios nuevos en `SimulationMenu.test.tsx` (con verificación por mutación negativa) y retrocompatibilidad con esquemas viejos (`Partial<...>`).
-- Codex completó `task_b0aa6d8f58b3` (`ctx_88968d2ca557`) con commit `b6dd46a`, integrado en main como `7544f9d`:
+- Codex completó `task_b0aa6d8f58b3` (`ctx_88968d2ca557`) con commit `b6dd46a`, integrado en main como `077cea3`:
   - `ComponentMap.tsx`: botón para `POST /api/images/:id/component-cve` (`api.runComponentCve`), sondeo de job, visualización de `cveReason` y refresco acotado del libro mayor de hallazgos.
   - `CredMatchPanel.tsx`: botón para `POST /api/images/:id/auxsecrets` (`api.runAuxSecrets`), temporizador de sondeo `auxTimer` independiente del flujo principal de credmatch, visualización de hallazgos y `auxReason`.
   - `Settings.tsx`: corrección en `LlmProviderEditor` donde el guardado borraba la clave con `delete next[key]` en vez de asignar cadena vacía, evitando que los valores guardados de model y baseUrl se rendericen en blanco.
@@ -171,18 +171,18 @@ ceder propiedad. No dejar agentes reclamables sin decisión ni cerrar terminales
   - `pnpm biome`: 636 ficheros verificados, 0 errores, 0 avisos; scripts de pre-commit limpios (NUL, comentarios, mocks, denominadores y superficie agente).
 
 ### Ola 3 integrada y validada (2026-10-02 02:15 UTC+2)
-- Claude completó `task_56301970e341` (`ctx_a864117bfd0d`) con commit `fa3d1ff`, integrado en main como `4e04ddb`:
+- Claude completó `task_56301970e341` (`ctx_a864117bfd0d`) con commit `fa3d1ff`, integrado en main como `41db8c0`:
   - `Corpus.tsx`: acción de reconciliación/reindexación de corpus (`POST /corpus/reindex` vía `api.reindexCorpus`), renderizado de tarjeta de estado del job y reporte localizado con métricas clave (añadidos, eliminados, no modificados, hashes de manifest y tiempo transcurrido).
   - Textos internacionalizados en `locales/{en,es}/corpus.ts`.
   - 14 tests unitarios en `Corpus.test.tsx` cubriendo estados de idle, progreso, éxito con métricas y tratamiento de errores.
-- Claude completó `task_6af0e96b4b52` (`ctx_738ba4529f91`) con commit `39d3329`, integrado en main como `7a06bc5`:
+- Claude completó `task_6af0e96b4b52` (`ctx_738ba4529f91`) con commit `39d3329`, integrado en main como `37b0527`:
   - `OperatorPanel.tsx`: edición en línea de notas existentes (`PATCH /images/:id/notes/:noteId` vía `api.updateNote`) con modal/formulario acotado, validación de longitud y preservación de notas preexistentes.
   - Retirada controlada de hallazgos computados obsoletos (`DELETE /images/:id/findings` vía `api.retireFindings`) con previsualización de conteo por severidad/estado antes de confirmar, y generación automática de nota de auditoría.
   - Textos internacionalizados en `locales/{en,es}/operator.ts`.
   - Tests unitarios en `OperatorPanel.test.tsx`.
 - Mejoras y validación en main:
-  - Commit `b2738d1`: tratamiento de error en `apps/web/src/api.ts` para exponer mensajes de error del servidor de forma íntegra en fallos de `retireFindings`.
-  - Commit `a84bc71`: suite sintética Playwright en `scripts/qa-wave2.mjs` y `scripts/qa-wave3.mjs` verificando el comportamiento real de navegador en Chromium para Ola 2 y Ola 3 en 4 variantes matriciales (`en-390`, `en-1440`, `es-390`, `es-1440`). Ambas ejecuciones finalizan limpiamente con código 0.
+  - Commit `80fc9f9`: tratamiento de error en `apps/web/src/api.ts` para exponer mensajes de error del servidor de forma íntegra en fallos de `retireFindings`.
+  - Commit `8d8f1e9`: suite sintética Playwright en `scripts/qa-wave2.mjs` y `scripts/qa-wave3.mjs` verificando el comportamiento real de navegador en Chromium para Ola 2 y Ola 3 en 4 variantes matriciales (`en-390`, `en-1440`, `es-390`, `es-1440`). Ambas ejecuciones finalizan limpiamente con código 0.
 - Validación completa de repositorio ejecutada con éxito:
   - `pnpm --filter @firmlab/core build`: limpio.
   - `pnpm check`: 3 de 3 paquetes TypeScript limpios.
@@ -194,12 +194,12 @@ ceder propiedad. No dejar agentes reclamables sin decisión ni cerrar terminales
   - Se registró como nuevo ítem diferido el cap de edición de notas (`MAX_NOTE_EDIT = 4000`) vs creación API (`MAX_NOTE = 20000`).
 
 ### Ola 4 integrada y validada (2026-10-02 02:40 UTC+2)
-- Claude completó `task_f9ba29b10bae` (`ctx_4b388a15b8c2`) con commit `e52ab39`:
+- Claude completó `task_f9ba29b10bae` (`ctx_4b388a15b8c2`) con commit `a3fdf79`:
   - `apps/web/src/components/OperatorPanel.tsx`: ecualizado el límite de edición de notas `MAX_NOTE_EDIT` con la cota de la API `MAX_NOTE = 20000`, unificada la validación `noteBodyProblem` en creación y edición, añadida validación estricta de longitud de autor `MAX_NOTE_AUTHOR = 80` con alertas accesibles y botón Deshabilitado antes de enviar petición.
   - `apps/api/src/findings-retire.ts`: acotadas las líneas de detalle en `retirementNote` a `MAX_LISTED_LINE = 300` caracteres y la fuente a `MAX_RETIRE_SOURCE = 1024`, garantizando por construcción que las notas de auditoría generadas automáticamente no desbordan `MAX_NOTE = 20000`.
   - `apps/api/src/findings-retire.test.ts`: test de regresión acotando el peor caso <= 20.000 caracteres.
   - 42 tests enfocados en `OperatorPanel.test.tsx` pasando.
-- Claude completó `task_0d12c061ded9` (`ctx_ac434411048d`) con commit `a30c9f3`:
+- Claude completó `task_0d12c061ded9` (`ctx_ac434411048d`) con commit `c0db51d`:
   - `apps/web/src/api.ts`: clientes tipados para `api.reanalyzeCorpus` (`POST /analysis/reanalyze-all`) y `api.reanalyzeImage` (`POST /images/:id/analysis`).
   - `apps/web/src/pages/Corpus.tsx`: acción confirmada con modal "Re-analyze all images" / "Reanalizar todas las imágenes", tarjeta de resultados con desglose (total, cambiadas, fallidas), insignias de transición `before → after` y cabecera con flex-wrap responsivo para evitar overflow a 390px.
   - `apps/web/src/pages/ImageDetail.tsx`: acción "Re-classify image" / "Reclasificar imagen" junto al badge de clase del dossier, actualizando la identidad en el cliente y mostrando aviso de cambio.
@@ -220,13 +220,13 @@ ceder propiedad. No dejar agentes reclamables sin decisión ni cerrar terminales
 
 ### Ola 5 (revisada, corregida e integrada por el coordinador)
 
-- Claude completó `task_39009aa7c6d8` (`ctx_ba08fcd194be`) en worktree `overnight-http-abort` con commit `4c637be`:
+- Claude completó `task_39009aa7c6d8` (`ctx_ba08fcd194be`) en worktree `overnight-http-abort` con commit `2796492`:
   - `packages/core/src/rtos-tasks.ts`: recorrido generalizado de listas con nombre de FreeRTOS (`parseFreeRtosNamedList`, `parseFreeRtosList`) para los 6 tipos de listas (`ready`, `delayed`, `delayed_overflow`, `suspended`, `pending`, `terminated`). Verificación de `uxNumberOfItems`, punteros inversos `pxContainer`, orden de ticks de despertar para listas delayed, compatibilidad hacia atrás para `parseFreeRtosReadyList` y `parseFreeRtosCurrentTask`.
-  - **Corrección de alineación ABI C de 64 bits (`ba17ca4`)**: El coordinador identificó la discrepancia de diseño reportada por el worker (empaquetado sin padding) y la corrigió formalmente según el estándar C natural. `pointerAlignmentPadding(layout)` inserta 4 bytes de relleno tras el campo de 4 bytes `TickType_t xItemValue` en arquitecturas de 64 bits para alinear naturalmente punteros a 8 bytes; `listItemRecordSize` (20 bytes en 32-bit, 40 en 64-bit) y `listSentinelHeadSize` (8 bytes en 32-bit, 16 en 64-bit). Fixture de 64 bits actualizada con evidencia autoritativa.
+  - **Corrección de alineación ABI C de 64 bits (`968b3dc`)**: El coordinador identificó la discrepancia de diseño reportada por el worker (empaquetado sin padding) y la corrigió formalmente según el estándar C natural. `pointerAlignmentPadding(layout)` inserta 4 bytes de relleno tras el campo de 4 bytes `TickType_t xItemValue` en arquitecturas de 64 bits para alinear naturalmente punteros a 8 bytes; `listItemRecordSize` (20 bytes en 32-bit, 40 en 64-bit) y `listSentinelHeadSize` (8 bytes en 32-bit, 16 en 64-bit). Fixture de 64 bits actualizada con evidencia autoritativa.
   - `apps/api/src/providers/rtos-tasks.ts`: soporte para `delayedLists`, `suspendedList`, `pendingReadyList`, `terminatedList`, cálculo de bytes con tamaños reales de nodo/centinela, rechazo de direcciones de lista duplicadas, reporte de tipos no recorridos y detección de TCB en múltiples listas de estado.
   - `apps/web/src/components/RtosTaskSnapshotPanel.tsx`: entradas de dirección para listas de estado, tabla de carriles de estado con inspección de ticks de despertar en listas delayed, localización completa EN/ES.
   - 14 tests en `packages/core/test/rtos-tasks.test.ts`, 15 tests en `apps/api/src/rtos-tasks.test.ts`, 12 tests en `apps/web/src/components/RtosTaskSnapshotPanel.test.tsx` pasando.
-- Claude completó `task_001482f20be7` (`ctx_e5e1e3b5c19c`) en worktree `overnight-settings` con commit `859ccf4`:
+- Claude completó `task_001482f20be7` (`ctx_e5e1e3b5c19c`) en worktree `overnight-settings` con commit `1cbff7d`:
   - `apps/web/src/pages/Corpus.tsx`: aviso localizado de estado vacío cuando `deviceFamilies.length === 0`. Filtro rápido accesible (`TableSearch`) en Credential Reuse (filtra hash, tipo, etiqueta de watchlist) y Component Prevalence (filtra nombre, versión), con recuento de coincidencias, mensaje de sin coincidencias, botón Limpiar y flex-wrap responsivo para evitar overflow a 390px.
   - Localización completa en `locales/{en,es}/corpus.ts`.
   - 24 tests en `apps/web/src/pages/Corpus.test.tsx` pasando.

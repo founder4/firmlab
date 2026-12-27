@@ -352,7 +352,7 @@ build → where in the code → tool/dependency → the exact bug it corrects �
 
 The experiment was re-run after W0–W9 shipped, to measure whether *opacidad* closed the pass-1 delta. **App pass:**
 all 15 firmwares driven as a normal operator (upload → one-click Autonomous scan) on the deployed `firmlab`
-(build `028ca16`, all workers). **Autonomous pass:** 15 blind free-form agents, one per image, raw `firmlab-auton`
+(build `149ea40`, all workers). **Autonomous pass:** 15 blind free-form agents, one per image, raw `firmlab-auton`
 toolchain, no preset, ~100k-token budget each (actual: 15/15 done, 0 errors, 516,747 tokens total ≈ 34k/agent —
 all finished under the cap, so nothing was truncated by it).
 
@@ -458,7 +458,7 @@ The repo ships a project-scoped `.mcp.json` with the same command (the deployed 
 so the exec channel *is* the transport). Against a local dev API instead: `FIRMLAB_API=http://127.0.0.1:8799 node
 apps/api/dist/mcp/server.js`. `FIRMLAB_MCP_HEADERS` carries a JSON header object for an instance behind SSO.
 
-### Pass 3, instalment 1 — four images, one per device class (2026-07-27, deploy `6ee6cf5`)
+### Pass 3, instalment 1 — four images, one per device class (2026-07-27, deploy `80ed9b1`)
 
 Run over `DVRF_v03` (embedded-linux), `ESP32-DevBoard` (esp-soc), `GE800v1` (encrypted) and
 `Xiaomi-Repeater_2018` (rtos), driving the MCP server over `docker exec -i`. Protocol per image: read coverage →
@@ -632,7 +632,7 @@ Neither arrangement dominates, and the useful result is the shape of the disagre
   and the second prints a reassuring falsehood (`blocked_by_platform` naming a tool that is installed). No test
   reaches any of them.
 
-### 11.1 What the pass paid for, same day (deploy `bde3f2d`)
+### 11.1 What the pass paid for, same day (deploy `7614643`)
 
 Both map defects and the emulation half of the ledger gap are closed, and each fix had to be run to be believed.
 
@@ -651,7 +651,7 @@ Both map defects and the emulation half of the ledger gap are closed, and each f
   reproducibility verdict (*"One boot … nothing about what the next one will do"*, `supportsCausalClaim: false`).
   The corpus now holds **three** rows an execution paid for rather than one.
 
-### 11.2 The secrets lane, closed in both directions (deploy `491b4a4`)
+### 11.2 The secrets lane, closed in both directions (deploy `80c4413`)
 
 §11's verdict named one lane as where the app's failures concentrate: *"it misses a real private key inside an ELF
 for two independent reasons and simultaneously asserts twelve keys that are not there."* Both halves are fixed and

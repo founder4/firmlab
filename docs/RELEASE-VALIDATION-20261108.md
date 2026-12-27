@@ -1,6 +1,6 @@
 # Release and existing-firmware validation — 2026-11-08
 
-The operator authorized push, deployment and real checks using already available firmware. Main `2ff7a22`
+The operator authorized push, deployment and real checks using already available firmware. Main `1a990f4`
 was pushed and GitHub CI [42485431643](https://github.com/founder4/firmlab/actions/runs/42485431643) passed
 quality/tests and Docker smoke. Its app candidate was built from a clean release checkout on the existing
 Debian 13 tools image `2d0aba372d9d`, without incorporating the seven pre-existing local files.
@@ -11,7 +11,7 @@ AFL++/QEMU produced coverage; mitmproxy completed HTTP/HTTPS and saved-flow read
 was restored into a disposable volume: SQLite integrity passed, retaining 27 images and 2,395 findings.
 The candidate started on that restored database and ten GET checks passed before recreating only `firmlab`.
 
-The deployed candidate `f6d3a5393542` served the exact `2ff7a22` revision and became healthy. Existing volumes,
+The deployed candidate `f6d3a5393542` served the exact `1a990f4` revision and became healthy. Existing volumes,
 authentication labels, isolation/capability configuration, stored settings and the local view sidecar were
 preserved; no host port was added. The LAN authentication route returned 401 before and after rollout.
 This is a local LAN check, not proof of a separate remote client's access. No host/Tailscale/network settings
