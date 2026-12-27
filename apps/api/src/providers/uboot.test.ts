@@ -530,7 +530,8 @@ describe('runUbootAnalysis — loader-key audit precedes the environment precond
         complete: false,
       },
     });
-  });
+    // It reads the whole 32 MiB: 0.3 s on its own, over the default 5 s on a busy CI runner.
+  }, 30_000);
 
   it('records an unreadable image as an audit that was not attempted', () => {
     const p = path.join(tmp, 'missing-image.bin');
