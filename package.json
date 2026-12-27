@@ -2,6 +2,7 @@
   "name": "firmlab",
   "version": "0.1.0",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "description": "FirmLab \u2014 local-only firmware analysis workbench (structure map, entropy, filesystem, SBOM, emulation).",
   "type": "module",
   "packageManager": "pnpm@11.23.0",
