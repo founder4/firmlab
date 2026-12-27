@@ -9,7 +9,7 @@ import { Markdown } from './markdown';
  * suite ends up proving nothing (see the fixtures note in CLAUDE.md). These two files are the REAL prose the
  * deployed container is holding right now for GL.iNet-BE3600_4.9.0.bin — a deepseek research brief and a
  * deepseek scan narrative — so what they assert is that production input renders, and that no marker survives
- * into the reader's view.
+ * into the reader's view. The narrative is trimmed: the details of an unfixed weakness do not belong here.
  *
  * Regenerate with:
  *   docker exec firmlab curl -fsS http://127.0.0.1:8799/api/images/<id>/research   → .synthesis.text
